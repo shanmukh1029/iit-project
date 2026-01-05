@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Blockchain Voting System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Hero Section -->
+    <div class="col-12">
+        <div class="jumbotron bg-gradient-primary text-white p-5 rounded">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="display-4 fw-bold">
+                        <i class="fas fa-vote-yea me-3"></i>
+                        Secure Blockchain Voting
+                    </h1>
+                    <p class="lead">
+                        Experience the future of democratic voting with our blockchain-based system. 
+                        Immutable, transparent, and secure voting powered by cutting-edge technology.
+                    </p>
+                    <div class="mt-4">
+                        {% if session.voter_id %}
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg me-3">
+                                <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                            </a>
+                        {% else %}
+                            <a href="{{ url_for('register') }}" class="btn btn-light btn-lg me-3">
+                                <i class="fas fa-user-plus me-2"></i>Register to Vote
+                            </a>
+                            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login
+                            </a>
+                        {% endif %}
+                        <a href="{{ url_for('demo') }}" class="btn btn-outline-light btn-lg ms-3">
+                            <i class="fas fa-play me-2"></i>Try Demo
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="fas fa-shield-alt" style="font-size: 8rem; opacity: 0.8;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mt-5">
+    <div class="col-12">
+        <h2 class="text-center mb-4">
+            <i class="fas fa-chart-bar me-2"></i>Voting Statistics
+        </h2>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-center h-100 border-primary">
+            <div class="card-body">
+                <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                <h3 class="card-title">{{ stats.total_users }}</h3>
+                <p class="card-text">Registered Voters</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-center h-100 border-success">
+            <div class="card-body">
+                <i class="fas fa-vote-yea fa-3x text-success mb-3"></i>
+                <h3 class="card-title">{{ stats.total_votes }}</h3>
+                <p class="card-text">Total Votes Cast</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-center h-100 border-info">
+            <div class="card-body">
+                <i class="fas fa-link fa-3x text-info mb-3"></i>
+                <h3 class="card-title">{{ stats.total_blocks }}</h3>
+                <p class="card-text">Blocks in Chain</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-center h-100 border-warning">
+            <div class="card-body">
+                <i class="fas fa-percentage fa-3x text-warning mb-3"></i>
+                <h3 class="card-title">
+                    {% if stats.total_users > 0 %}
+                        {{ "%.1f"|format((stats.total_votes / stats.total_users) * 100) }}%
+                    {% else %}
+                        0%
+                    {% endif %}
+                </h3>
+                <p class="card-text">Voter Turnout</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Candidate Results -->
+{% if stats.candidate_votes %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-poll me-2"></i>Current Results
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for candidate, votes in stats.candidate_votes.items() %}
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold">{{ candidate }}</span>
+                            <div class="d-flex align-items-center">
+                                <div class="progress me-3" style="width: 200px;">
+                                    {% set percentage = (votes / stats.total_votes * 100) if stats.total_votes > 0 else 0 %}
+                                    <div class="progress-bar bg-primary" style="width: {{ percentage }}%"></div>
+                                </div>
+                                <span class="badge bg-primary">{{ votes }} votes</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Features Section -->
+<div class="row mt-5">
+    <div class="col-12">
+        <h2 class="text-center mb-4">
+            <i class="fas fa-star me-2"></i>Key Features
+        </h2>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Immutable Records</h5>
+                <p class="card-text">
+                    Once a vote is cast, it becomes part of an immutable blockchain. 
+                    No one can alter or delete your vote.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="fas fa-eye fa-3x text-info mb-3"></i>
+                <h5 class="card-title">Transparent Verification</h5>
+                <p class="card-text">
+                    Anyone can verify the authenticity of votes using Merkle tree proofs 
+                    without revealing individual vote choices.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="fas fa-key fa-3x text-warning mb-3"></i>
+                <h5 class="card-title">Digital Signatures</h5>
+                <p class="card-text">
+                    Each vote is cryptographically signed, ensuring only authorized 
+                    voters can cast votes and preventing tampering.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Technology Stack -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-cogs me-2"></i>Technology Stack
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-2 mb-3">
+                        <i class="fab fa-python fa-2x text-primary mb-2"></i>
+                        <p class="mb-0">Python</p>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <i class="fas fa-flask fa-2x text-success mb-2"></i>
+                        <p class="mb-0">Flask</p>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <i class="fas fa-link fa-2x text-info mb-2"></i>
+                        <p class="mb-0">Blockchain</p>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <i class="fas fa-tree fa-2x text-warning mb-2"></i>
+                        <p class="mb-0">Merkle Tree</p>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <i class="fas fa-database fa-2x text-secondary mb-2"></i>
+                        <p class="mb-0">SQLite</p>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <i class="fas fa-lock fa-2x text-danger mb-2"></i>
+                        <p class="mb-0">Cryptography</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-bolt me-2"></i>Quick Actions
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('view_blockchain') }}" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-link me-2"></i>View Blockchain
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('view_votes') }}" class="btn btn-outline-success w-100">
+                            <i class="fas fa-list me-2"></i>View All Votes
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('about') }}" class="btn btn-outline-info w-100">
+                            <i class="fas fa-info-circle me-2"></i>Learn More
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('demo') }}" class="btn btn-outline-warning w-100">
+                            <i class="fas fa-play me-2"></i>Try Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+}
+
+.card {
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.progress {
+    height: 20px;
+}
+</style>
+{% endblock %} 

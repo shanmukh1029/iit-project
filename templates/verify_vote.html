@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Vote - Blockchain Voting System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-shield-alt me-2"></i>Vote Verification
+                </h4>
+            </div>
+            <div class="card-body">
+                {% if vote %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Merkle Proof Verification:</strong> This page shows the cryptographic proof 
+                        that this vote exists in the blockchain without revealing all other votes.
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-vote-yea me-2"></i>Vote Information</h5>
+                            <table class="table table-sm">
+                                <tr>
+                                    <td><strong>Voter ID:</strong></td>
+                                    <td><code>{{ vote.voter_id }}</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Candidate:</strong></td>
+                                    <td><span class="badge bg-success">{{ vote.candidate }}</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Vote Hash:</strong></td>
+                                    <td><code class="hash-display">{{ vote.vote_hash }}</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Block Index:</strong></td>
+                                    <td><span class="badge bg-primary">{{ vote.block_index }}</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Timestamp:</strong></td>
+                                    <td>{{ vote.timestamp }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-tree me-2"></i>Merkle Proof</h5>
+                            <div class="card">
+                                <div class="card-body">
+                                    <p><strong>Root Hash:</strong></p>
+                                    <code class="hash-display">{{ root_hash }}</code>
+                                    
+                                    <hr>
+                                    
+                                    <p><strong>Proof Steps:</strong></p>
+                                    {% if proof %}
+                                        <ol>
+                                            {% for proof_step in proof %}
+                                            <li class="mb-2">
+                                                <strong>{{ "Right" if proof_step[1] else "Left" }} Sibling:</strong>
+                                                <br><code class="hash-display">{{ proof_step[0][:20] }}...</code>
+                                            </li>
+                                            {% endfor %}
+                                        </ol>
+                                    {% else %}
+                                        <p class="text-muted">No proof available.</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header bg-{{ 'success' if is_verified else 'danger' }} text-white">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-{{ 'check' if is_verified else 'times' }} me-2"></i>
+                                        Verification Result
+                                    </h5>
+                                </div>
+                                <div class="card-body text-center">
+                                    {% if is_verified %}
+                                        <i class="fas fa-check-circle fa-5x text-success mb-3"></i>
+                                        <h4 class="text-success">✓ Vote Verified Successfully!</h4>
+                                        <p class="text-muted">
+                                            This vote has been cryptographically verified to exist in the blockchain 
+                                            using the Merkle tree proof. The vote is authentic and has not been tampered with.
+                                        </p>
+                                    {% else %}
+                                        <i class="fas fa-times-circle fa-5x text-danger mb-3"></i>
+                                        <h4 class="text-danger">✗ Vote Verification Failed!</h4>
+                                        <p class="text-muted">
+                                            The vote could not be verified using the provided Merkle proof. 
+                                            This may indicate tampering or an invalid vote.
+                                        </p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header bg-secondary text-white">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-info-circle me-2"></i>How Merkle Proofs Work
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h6>What is a Merkle Proof?</h6>
+                                            <p>
+                                                A Merkle proof is a cryptographic proof that allows you to verify 
+                                                that a specific piece of data (vote) exists in a larger dataset 
+                                                without revealing all the data. It consists of sibling hashes 
+                                                that allow reconstruction of the path to the root hash.
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6>Why Use Merkle Proofs?</h6>
+                                            <ul>
+                                                <li><strong>Efficiency:</strong> Small proof size regardless of dataset size</li>
+                                                <li><strong>Privacy:</strong> Verify without revealing all votes</li>
+                                                <li><strong>Security:</strong> Cryptographically secure verification</li>
+                                                <li><strong>Transparency:</strong> Anyone can verify any vote</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-exclamation-triangle fa-5x text-warning mb-3"></i>
+                        <h4 class="text-warning">Vote Not Found</h4>
+                        <p class="text-muted">The specified vote could not be found in the system.</p>
+                        <a href="{{ url_for('view_votes') }}" class="btn btn-primary">
+                            <i class="fas fa-list me-2"></i>View All Votes
+                        </a>
+                    </div>
+                {% endif %}
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('view_votes') }}" class="btn btn-outline-primary me-3">
+                        <i class="fas fa-list me-2"></i>Back to Votes
+                    </a>
+                    <a href="{{ url_for('view_blockchain') }}" class="btn btn-outline-info">
+                        <i class="fas fa-link me-2"></i>View Blockchain
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

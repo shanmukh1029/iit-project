@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}About - Blockchain Voting System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>About Blockchain Voting System
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h5>What is Blockchain Voting?</h5>
+                        <p>
+                            Blockchain voting is a revolutionary approach to democratic elections that leverages 
+                            blockchain technology to create a secure, transparent, and immutable voting system. 
+                            Unlike traditional voting methods, blockchain voting ensures that votes cannot be 
+                            altered, deleted, or tampered with once they are cast.
+                        </p>
+                        
+                        <h5 class="mt-4">Key Features</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+                                        <h6>Immutable Records</h6>
+                                        <p class="small">Once a vote is recorded on the blockchain, it cannot be changed or deleted.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-eye fa-3x text-info mb-3"></i>
+                                        <h6>Transparent Verification</h6>
+                                        <p class="small">Anyone can verify vote authenticity using cryptographic proofs.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-key fa-3x text-warning mb-3"></i>
+                                        <h6>Digital Signatures</h6>
+                                        <p class="small">Each vote is cryptographically signed to ensure authenticity.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-tree fa-3x text-primary mb-3"></i>
+                                        <h6>Merkle Trees</h6>
+                                        <p class="small">Efficient vote verification without revealing all vote data.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h5 class="mt-4">How It Works</h5>
+                        <div class="timeline">
+                            <div class="row mb-3">
+                                <div class="col-md-2">
+                                    <span class="badge bg-primary">1</span>
+                                </div>
+                                <div class="col-md-10">
+                                    <strong>Registration:</strong> Voters register and receive unique cryptographic keys.
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-2">
+                                    <span class="badge bg-primary">2</span>
+                                </div>
+                                <div class="col-md-10">
+                                    <strong>Vote Casting:</strong> Voters cast their votes, which are cryptographically signed.
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-2">
+                                    <span class="badge bg-primary">3</span>
+                                </div>
+                                <div class="col-md-10">
+                                    <strong>Block Mining:</strong> Votes are grouped into blocks and added to the blockchain.
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-2">
+                                    <span class="badge bg-primary">4</span>
+                                </div>
+                                <div class="col-md-10">
+                                    <strong>Verification:</strong> Anyone can verify vote authenticity using Merkle proofs.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header bg-info text-white">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-cogs me-2"></i>Technology Stack
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">
+                                        <i class="fab fa-python text-primary me-2"></i>
+                                        <strong>Python 3.x</strong>
+                                        <br><small class="text-muted">Core programming language</small>
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-flask text-success me-2"></i>
+                                        <strong>Flask</strong>
+                                        <br><small class="text-muted">Web framework</small>
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-link text-info me-2"></i>
+                                        <strong>Blockchain</strong>
+                                        <br><small class="text-muted">Distributed ledger technology</small>
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-tree text-warning me-2"></i>
+                                        <strong>Merkle Trees</strong>
+                                        <br><small class="text-muted">Efficient verification</small>
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-database text-secondary me-2"></i>
+                                        <strong>SQLite</strong>
+                                        <br><small class="text-muted">Database storage</small>
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-lock text-danger me-2"></i>
+                                        <strong>Cryptography</strong>
+                                        <br><small class="text-muted">Digital signatures & hashing</small>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>Security Features
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        SHA-256 Hashing
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        RSA Digital Signatures
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Proof-of-Work Consensus
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Merkle Tree Verification
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Immutable Records
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="row">
+                    <div class="col-12">
+                        <h5>Learning Objectives</h5>
+                        <p>This project demonstrates several important concepts in computer science and blockchain technology:</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-code me-2"></i>Programming Concepts</h6>
+                                <ul>
+                                    <li>Object-Oriented Programming</li>
+                                    <li>Data Structures (Trees, Linked Lists)</li>
+                                    <li>Algorithms (Hashing, Proof-of-Work)</li>
+                                    <li>Web Development (Flask, HTML/CSS)</li>
+                                    <li>Database Management (SQLite)</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-link me-2"></i>Blockchain Concepts</h6>
+                                <ul>
+                                    <li>Block Structure & Mining</li>
+                                    <li>Consensus Mechanisms</li>
+                                    <li>Cryptographic Security</li>
+                                    <li>Merkle Tree Implementation</li>
+                                    <li>Chain Validation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary me-3">
+                        <i class="fas fa-home me-2"></i>Go Home
+                    </a>
+                    <a href="{{ url_for('demo') }}" class="btn btn-success">
+                        <i class="fas fa-play me-2"></i>Try Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Blockchain Voting System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- User Info Card -->
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-user me-2"></i>User Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Voter ID:</strong> {{ user.voter_id }}
+                </div>
+                <div class="mb-3">
+                    <strong>Username:</strong> {{ user.username }}
+                </div>
+                <div class="mb-3">
+                    <strong>Email:</strong> {{ user.email }}
+                </div>
+                <div class="mb-3">
+                    <strong>Registered:</strong> {{ user.created_at }}
+                </div>
+                <div class="mb-3">
+                    <strong>Status:</strong> 
+                    <span class="badge bg-success">Active</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Voting Interface -->
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-vote-yea me-2"></i>Cast Your Vote
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if votes %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>You have already voted!</strong> Each voter can only cast one vote.
+                    </div>
+                    <div class="card">
+                        <div class="card-header bg-info text-white">
+                            <h6 class="mb-0">Your Previous Vote</h6>
+                        </div>
+                        <div class="card-body">
+                            <strong>Candidate:</strong> {{ votes[0].candidate }}<br>
+                            <strong>Vote Hash:</strong> <code>{{ votes[0].vote_hash[:20] }}...</code><br>
+                            <strong>Block:</strong> {{ votes[0].block_index }}<br>
+                            <strong>Timestamp:</strong> {{ votes[0].timestamp }}
+                        </div>
+                    </div>
+                {% else %}
+                    <form id="voteForm">
+                        <div class="mb-3">
+                            <label for="candidate" class="form-label">
+                                <i class="fas fa-user-tie me-1"></i>Select Candidate
+                            </label>
+                            <select class="form-select" id="candidate" name="candidate" required>
+                                <option value="">Choose a candidate...</option>
+                                {% for candidate in candidates %}
+                                <option value="{{ candidate }}">{{ candidate }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Important:</strong> Your vote will be cryptographically signed and 
+                            added to the blockchain. Once cast, it cannot be changed or deleted.
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-vote-yea me-2"></i>Cast Vote
+                            </button>
+                        </div>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Blockchain Status -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-link me-2"></i>Blockchain Status
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <h4 id="blockCount">-</h4>
+                        <p class="text-muted">Total Blocks</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h4 id="voteCount">-</h4>
+                        <p class="text-muted">Total Votes</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h4 id="pendingVotes">-</h4>
+                        <p class="text-muted">Pending Votes</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h4 id="chainValid">-</h4>
+                        <p class="text-muted">Chain Valid</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <button id="mineButton" class="btn btn-warning">
+                        <i class="fas fa-hammer me-2"></i>Mine Pending Votes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt me-2"></i>Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('view_blockchain') }}" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-link me-2"></i>View Blockchain
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('view_votes') }}" class="btn btn-outline-success w-100">
+                            <i class="fas fa-list me-2"></i>View All Votes
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-info w-100">
+                            <i class="fas fa-home me-2"></i>Go Home
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('logout') }}" class="btn btn-outline-danger w-100">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Load blockchain status
+    loadBlockchainStatus();
+    
+    // Handle vote form submission
+    $('#voteForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        const candidate = $('#candidate').val();
+        if (!candidate) {
+            alert('Please select a candidate!');
+            return;
+        }
+        
+        // Show loading state
+        const submitBtn = $(this).find('button[type="submit"]');
+        const originalText = submitBtn.html();
+        submitBtn.html('<i class="fas fa-spinner fa-spin me-2"></i>Casting Vote...');
+        submitBtn.prop('disabled', true);
+        
+        // Submit vote
+        $.post('/vote', {
+            candidate: candidate
+        })
+        .done(function(response) {
+            if (response.success) {
+                alert('Vote cast successfully!');
+                location.reload();
+            } else {
+                alert('Error: ' + response.message);
+            }
+        })
+        .fail(function() {
+            alert('Error casting vote. Please try again.');
+        })
+        .always(function() {
+            submitBtn.html(originalText);
+            submitBtn.prop('disabled', false);
+        });
+    });
+    
+    // Handle mine button
+    $('#mineButton').on('click', function() {
+        const btn = $(this);
+        const originalText = btn.html();
+        
+        btn.html('<i class="fas fa-spinner fa-spin me-2"></i>Mining...');
+        btn.prop('disabled', true);
+        
+        $.post('/api/mine')
+        .done(function(response) {
+            if (response.success) {
+                alert('Block mined successfully!');
+                loadBlockchainStatus();
+            } else {
+                alert('No pending votes to mine.');
+            }
+        })
+        .fail(function() {
+            alert('Error mining block. Please try again.');
+        })
+        .always(function() {
+            btn.html(originalText);
+            btn.prop('disabled', false);
+        });
+    });
+    
+    function loadBlockchainStatus() {
+        $.get('/api/blockchain')
+        .done(function(data) {
+            $('#blockCount').text(data.length);
+            $('#chainValid').html(data.is_valid ? 
+                '<span class="text-success">✓ Valid</span>' : 
+                '<span class="text-danger">✗ Invalid</span>');
+        });
+        
+        $.get('/api/statistics')
+        .done(function(data) {
+            $('#voteCount').text(data.total_votes);
+            $('#pendingVotes').text(data.total_votes % 5); // Assuming 5 votes per block
+        });
+    }
+});
+</script>
+{% endblock %} 

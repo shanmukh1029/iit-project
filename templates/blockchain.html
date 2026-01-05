@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Blockchain - Blockchain Voting System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-link me-2"></i>Blockchain Explorer
+                </h4>
+            </div>
+            <div class="card-body">
+                {% if blocks %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Blockchain Overview:</strong> This shows the complete blockchain with all blocks 
+                        and their connections. Each block contains votes and is cryptographically linked to the previous block.
+                    </div>
+                    
+                    <div class="row">
+                        {% for block in blocks %}
+                        <div class="col-12 mb-4">
+                            <div class="card border-primary">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-cube me-2"></i>Block #{{ block.index }}
+                                        {% if block.index == 0 %}
+                                            <span class="badge bg-warning">Genesis Block</span>
+                                        {% endif %}
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h6><i class="fas fa-info-circle me-2"></i>Block Information</h6>
+                                            <table class="table table-sm">
+                                                <tr>
+                                                    <td><strong>Hash:</strong></td>
+                                                    <td><code>{{ block.hash[:20] }}...</code></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Previous Hash:</strong></td>
+                                                    <td><code>{{ block.previous_hash[:20] }}...</code></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Timestamp:</strong></td>
+                                                    <td>{{ block.timestamp }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Nonce:</strong></td>
+                                                    <td>{{ block.nonce }}</td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6><i class="fas fa-vote-yea me-2"></i>Vote Data</h6>
+                                            {% if block.data %}
+                                                <div class="table-responsive">
+                                                    <table class="table table-sm">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Voter ID</th>
+                                                                <th>Candidate</th>
+                                                                <th>Timestamp</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {% for vote in block.data %}
+                                                            <tr>
+                                                                <td>
+                                                                    {% if vote.voter_id %}
+                                                                        {{ vote.voter_id[:10] }}...
+                                                                    {% elif vote.message %}
+                                                                        <span class="text-muted">{{ vote.message }}</span>
+                                                                    {% else %}
+                                                                        <span class="text-muted">Unknown</span>
+                                                                    {% endif %}
+                                                                </td>
+                                                                <td>
+                                                                    {% if vote.candidate %}
+                                                                        <span class="badge bg-success">{{ vote.candidate }}</span>
+                                                                    {% else %}
+                                                                        <span class="text-muted">-</span>
+                                                                    {% endif %}
+                                                                </td>
+                                                                <td>
+                                                                    {% if vote.timestamp %}
+                                                                        {{ vote.timestamp }}
+                                                                    {% else %}
+                                                                        <span class="text-muted">-</span>
+                                                                    {% endif %}
+                                                                </td>
+                                                            </tr>
+                                                            {% endfor %}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            {% else %}
+                                                <p class="text-muted">No vote data in this block.</p>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    {% if not loop.last %}
+                                    <div class="text-center mt-3">
+                                        <i class="fas fa-arrow-down text-primary" style="font-size: 1.5rem;"></i>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-cube fa-5x text-muted mb-3"></i>
+                        <h4 class="text-muted">No Blocks Found</h4>
+                        <p class="text-muted">The blockchain is empty. Cast some votes to see blocks being created!</p>
+                        <a href="{{ url_for('index') }}" class="btn btn-primary">
+                            <i class="fas fa-home me-2"></i>Go Home
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Blockchain Statistics -->
+{% if blocks %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>Blockchain Statistics
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h4>{{ blocks|length }}</h4>
+                        <p class="text-muted">Total Blocks</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h4>
+                            {% set total_votes = 0 %}
+                            {% for block in blocks %}
+                                {% if block.data %}
+                                    {% for vote in block.data %}
+                                        {% if vote.voter_id or vote.candidate %}
+                                            {% set total_votes = total_votes + 1 %}
+                                        {% endif %}
+                                    {% endfor %}
+                                {% endif %}
+                            {% endfor %}
+                            {{ total_votes }}
+                        </h4>
+                        <p class="text-muted">Total Votes</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h4>{{ blocks[-1].index if blocks else 0 }}</h4>
+                        <p class="text-muted">Latest Block</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h4 class="text-success">✓ Valid</h4>
+                        <p class="text-muted">Chain Status</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %} 

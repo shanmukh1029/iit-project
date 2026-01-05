@@ -1,0 +1,683 @@
+{% extends "base.html" %}
+
+{% block title %}Blockchain Voting System - Secure, Transparent, Immutable{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold mb-4">
+                        <span class="text-gradient">Secure</span> Blockchain Voting System
+                    </h1>
+                    <p class="lead mb-4">
+                        Experience the future of voting with our transparent, immutable, and cryptographically secure blockchain-based voting platform.
+                    </p>
+                    <div class="hero-stats mb-4">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <h3 class="text-primary mb-1" id="totalVotes">0</h3>
+                                    <small class="text-muted">Total Votes</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <h3 class="text-success mb-1" id="totalBlocks">0</h3>
+                                    <small class="text-muted">Blocks Mined</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <h3 class="text-info mb-1" id="totalUsers">0</h3>
+                                    <small class="text-muted">Active Users</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-user-plus me-2"></i>Start Voting
+                        </a>
+                        <a href="{{ url_for('demo') }}" class="btn btn-outline-primary btn-lg me-3">
+                            <i class="fas fa-play me-2"></i>Try Demo
+                        </a>
+                        <a href="#features" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-info-circle me-2"></i>Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-visual">
+                    <div class="blockchain-animation">
+                        <div class="block-container">
+                            <div class="block" data-block="1">
+                                <div class="block-header">Block #1</div>
+                                <div class="block-content">Genesis Block</div>
+                                <div class="block-hash">0000...</div>
+                            </div>
+                            <div class="block" data-block="2">
+                                <div class="block-header">Block #2</div>
+                                <div class="block-content">Votes: 3</div>
+                                <div class="block-hash">7f65...</div>
+                            </div>
+                            <div class="block" data-block="3">
+                                <div class="block-header">Block #3</div>
+                                <div class="block-content">Votes: 2</div>
+                                <div class="block-hash">e113...</div>
+                            </div>
+                        </div>
+                        <div class="connection-line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features-section py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold mb-3">Why Choose Blockchain Voting?</h2>
+                <p class="lead text-muted">Discover the revolutionary features that make our voting system secure and transparent</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Cryptographic Security</h4>
+                    <p>Every vote is cryptographically signed using SHA-256 hashing and RSA digital signatures, ensuring authenticity and preventing tampering.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h4>Merkle Tree Verification</h4>
+                    <p>Efficient vote verification using Merkle trees allows anyone to verify a vote without revealing all other votes, ensuring privacy and transparency.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h4>Blockchain Immutability</h4>
+                    <p>Once a vote is recorded in a block, it becomes immutable and cannot be altered, providing permanent audit trails and preventing fraud.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h4>Real-time Transparency</h4>
+                    <p>Live blockchain explorer shows all votes, blocks, and transactions in real-time, allowing complete transparency and public verification.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h4>Modern UI/UX</h4>
+                    <p>Beautiful, responsive interface with dark mode support, smooth animations, and intuitive design for the best user experience.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h4>Live Statistics</h4>
+                    <p>Real-time voting statistics, candidate performance, and blockchain metrics provide instant insights into the voting process.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works-section py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold mb-3">How It Works</h2>
+                <p class="lead text-muted">Simple steps to participate in secure blockchain voting</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h5>Register</h5>
+                    <p>Create your account with a unique voter ID and get your cryptographic keys automatically generated.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h5>Cast Vote</h5>
+                    <p>Select your candidate and submit your vote. It gets cryptographically signed and added to the pending queue.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h5>Mine Block</h5>
+                    <p>Votes are grouped into blocks and mined using Proof-of-Work consensus, ensuring security and immutability.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h5>Verify</h5>
+                    <p>Use Merkle proofs to verify your vote without revealing other votes, ensuring privacy and transparency.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Live Demo Section -->
+<section class="demo-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-6 fw-bold mb-4">See It In Action</h2>
+                <p class="lead mb-4">Experience the power of blockchain voting with our live demo. Watch real-time blockchain updates and vote verification.</p>
+                <div class="demo-features">
+                    <div class="demo-feature">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Live blockchain explorer</span>
+                    </div>
+                    <div class="demo-feature">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Real-time vote statistics</span>
+                    </div>
+                    <div class="demo-feature">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Merkle proof verification</span>
+                    </div>
+                    <div class="demo-feature">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Cryptographic security</span>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="{{ url_for('demo') }}" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-play me-2"></i>Launch Demo
+                    </a>
+                    <a href="{{ url_for('view_blockchain') }}" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-link me-2"></i>View Blockchain
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="demo-visual">
+                    <div class="card demo-card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Live Statistics</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <div class="stat-circle">
+                                        <span class="stat-number" id="demoVotes">2</span>
+                                        <small>Votes</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-circle">
+                                        <span class="stat-number" id="demoBlocks">1</span>
+                                        <small>Blocks</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-circle">
+                                        <span class="stat-number" id="demoUsers">2</span>
+                                        <small>Users</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <h6>Vote Distribution</h6>
+                                <div class="vote-bars">
+                                    <div class="vote-bar">
+                                        <span>Alice</span>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-success" style="width: 50%">1</div>
+                                        </div>
+                                    </div>
+                                    <div class="vote-bar">
+                                        <span>Bob</span>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-primary" style="width: 50%">1</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-12">
+                <h2 class="display-6 fw-bold mb-4">Ready to Experience Secure Voting?</h2>
+                <p class="lead mb-4">Join the future of transparent, immutable, and cryptographically secure voting.</p>
+                <div class="cta-buttons">
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-user-plus me-2"></i>Get Started
+                    </a>
+                    <a href="{{ url_for('about') }}" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-info-circle me-2"></i>Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #007bff, #28a745);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-stats {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(0, 123, 255, 0.3);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.hero-stats:hover {
+    border-color: rgba(0, 123, 255, 0.6);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.3);
+}
+
+[data-theme="dark"] .hero-stats {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(0, 123, 255, 0.4);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+[data-theme="dark"] .hero-stats:hover {
+    border-color: rgba(0, 123, 255, 0.7);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+}
+
+.stat-item h3 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-primary);
+    text-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover h3 {
+    text-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+    transform: scale(1.05);
+}
+
+.stat-item small {
+    color: var(--text-secondary);
+}
+
+/* Blockchain Animation */
+.blockchain-animation {
+    position: relative;
+    padding: 20px;
+}
+
+.block-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.block {
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    padding: 15px;
+    width: 200px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.3), 0 0 20px rgba(0, 123, 255, 0.1);
+    border-color: rgba(0, 123, 255, 0.5);
+}
+
+.block-header {
+    font-weight: bold;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.block-content {
+    color: var(--text-secondary);
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.block-hash {
+    font-family: 'Courier New', monospace;
+    font-size: 0.8em;
+    color: var(--text-secondary);
+    background: var(--hash-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.connection-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #007bff, #28a745);
+    transform: translateX(-50%);
+    z-index: -1;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+}
+
+/* Features Section */
+.features-section {
+    background: var(--bg-secondary);
+}
+
+.feature-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    height: 100%;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 123, 255, 0.3), 0 0 25px rgba(0, 123, 255, 0.1);
+    border-color: rgba(0, 123, 255, 0.5);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #007bff, #28a745);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: white;
+    font-size: 2rem;
+}
+
+/* How It Works Section */
+.how-it-works-section {
+    background: var(--bg-primary);
+}
+
+.step-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    height: 100%;
+    position: relative;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.3), 0 0 20px rgba(0, 123, 255, 0.1);
+    border-color: rgba(0, 123, 255, 0.5);
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #007bff, #28a745);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 auto 20px;
+}
+
+/* Demo Section */
+.demo-section {
+    background: var(--bg-secondary);
+}
+
+.demo-feature {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    color: var(--text-primary);
+}
+
+.demo-card {
+    background: var(--card-bg);
+    border: 2px solid rgba(0, 123, 255, 0.3);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.demo-card:hover {
+    border-color: rgba(0, 123, 255, 0.6);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+.stat-circle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.vote-bars {
+    margin-top: 15px;
+}
+
+.vote-bar {
+    margin-bottom: 10px;
+}
+
+.vote-bar span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+}
+
+.vote-bar .progress {
+    background-color: var(--bg-secondary);
+}
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, #007bff, #28a745);
+    color: white;
+}
+
+.cta-section h2,
+.cta-section p {
+    color: white;
+}
+
+/* Additional Dark Mode Fixes */
+[data-theme="dark"] .hero-content h1,
+[data-theme="dark"] .hero-content p {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .features-section h2,
+[data-theme="dark"] .features-section p {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .how-it-works-section h2,
+[data-theme="dark"] .how-it-works-section p {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .demo-section h2,
+[data-theme="dark"] .demo-section p {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .demo-card .card-header h5 {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .demo-card .card-body h6 {
+    color: var(--text-primary) !important;
+}
+
+/* Force dark mode visibility for statistics */
+[data-theme="dark"] .hero-stats {
+    background: rgba(255,255,255,0.05) !important;
+    border: 2px solid rgba(0, 123, 255, 0.4) !important;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+[data-theme="dark"] .stat-item h3 {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .stat-item small {
+    color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .demo-feature {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .vote-bar span {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .vote-bar .progress {
+    background-color: var(--bg-secondary) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 60vh;
+        text-align: center;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .hero-buttons .btn {
+        width: 100%;
+    }
+    
+    .blockchain-animation {
+        margin-top: 30px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Update live statistics
+function updateLandingStats() {
+    $.get('/api/statistics')
+        .done(function(data) {
+            $('#totalVotes').text(data.total_votes);
+            $('#totalBlocks').text(data.total_blocks);
+            $('#totalUsers').text(data.total_users);
+            
+            // Update demo stats
+            $('#demoVotes').text(data.total_votes);
+            $('#demoBlocks').text(data.total_blocks);
+            $('#demoUsers').text(data.total_users);
+        })
+        .fail(function() {
+            console.log('Failed to update landing stats');
+        });
+}
+
+// Animate blockchain blocks
+function animateBlocks() {
+    $('.block').each(function(index) {
+        $(this).css('animation-delay', (index * 0.5) + 's');
+        $(this).addClass('fade-in');
+    });
+}
+
+// Initialize landing page
+$(document).ready(function() {
+    updateLandingStats();
+    animateBlocks();
+    
+    // Update stats every 10 seconds
+    setInterval(updateLandingStats, 10000);
+});
+</script>
+{% endblock %} 
